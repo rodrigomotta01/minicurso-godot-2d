@@ -1,0 +1,32 @@
+[gd_scene format=3 uid="uid://6g1sglrbiem0"]
+
+[ext_resource type="Texture2D" uid="uid://bp8cbc67gsrna" path="res://Sprites/Background/_Complete_static_BG_(288 x 208).png" id="1_oexkw"]
+
+[sub_resource type="SystemFont" id="SystemFont_jd876"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_mipet"]
+font = SubResource("SystemFont_jd876")
+
+[node name="Control" type="Control" unique_id=1629311328]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1291959789]
+position = Vector2(160.5, 91.999985)
+scale = Vector2(1.1076388, 1.0384614)
+texture = ExtResource("1_oexkw")
+
+[node name="Label" type="Label" parent="." unique_id=1372977961]
+layout_mode = 0
+offset_left = 106.0
+offset_top = 80.0
+offset_right = 209.0
+offset_bottom = 103.0
+text = "Você Venceu!"
+label_settings = SubResource("LabelSettings_mipet")
+horizontal_alignment = 1
+vertical_alignment = 1

@@ -1,0 +1,103 @@
+[gd_scene format=3 uid="uid://c3cxbcia2mks1"]
+
+[ext_resource type="Script" uid="uid://bboauy3n2366i" path="res://character_body_2d.gd" id="1_1vr66"]
+[ext_resource type="Texture2D" uid="uid://ci7r6t3qs6efo" path="res://Sprites/Inimigo/Limping_Movement (32 x 32).png" id="2_8p8dk"]
+[ext_resource type="Script" uid="uid://hvpra48gyguk" path="res://Scenes/hitbox.gd" id="3_8p8dk"]
+[ext_resource type="Script" uid="uid://pxyhi7la44sb" path="res://Scenes/hurtbox.gd" id="4_ayero"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ayero"]
+atlas = ExtResource("2_8p8dk")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qpp8r"]
+atlas = ExtResource("2_8p8dk")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fokg4"]
+atlas = ExtResource("2_8p8dk")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gb7r5"]
+atlas = ExtResource("2_8p8dk")
+region = Rect2(96, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lmfak"]
+atlas = ExtResource("2_8p8dk")
+region = Rect2(128, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hquc0"]
+atlas = ExtResource("2_8p8dk")
+region = Rect2(160, 0, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_7ewuj"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ayero")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qpp8r")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fokg4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gb7r5")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_lmfak")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hquc0")
+}],
+"loop": 1,
+"name": &"andar",
+"speed": 8.0
+}]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_7ewuj"]
+height = 28.0
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_a2wxa"]
+radius = 7.0
+height = 16.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_7ewuj"]
+radius = 4.0
+
+[node name="Inimigo" type="CharacterBody2D" unique_id=1582649727]
+collision_layer = 4
+script = ExtResource("1_1vr66")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1196018916]
+sprite_frames = SubResource("SpriteFrames_7ewuj")
+animation = &"andar"
+autoplay = "andar"
+frame_progress = 0.12121328
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=450017673]
+position = Vector2(1, 1)
+shape = SubResource("CapsuleShape2D_7ewuj")
+
+[node name="RayCast2D" type="RayCast2D" parent="." unique_id=737132122]
+position = Vector2(19, 0)
+target_position = Vector2(0, 20)
+
+[node name="Hitbox" type="Area2D" parent="." unique_id=1092180532]
+collision_mask = 3
+script = ExtResource("3_8p8dk")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox" unique_id=951681686]
+position = Vector2(2, 7)
+shape = SubResource("CapsuleShape2D_a2wxa")
+
+[node name="Hurtbox" type="Area2D" parent="." unique_id=145547450]
+collision_mask = 3
+script = ExtResource("4_ayero")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox" unique_id=1053569500]
+position = Vector2(3, -5)
+shape = SubResource("CircleShape2D_7ewuj")
+
+[connection signal="body_entered" from="Hitbox" to="Hitbox" method="_on_body_entered"]
+[connection signal="body_entered" from="Hurtbox" to="Hurtbox" method="_on_body_entered"]
